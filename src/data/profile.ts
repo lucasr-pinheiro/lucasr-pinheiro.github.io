@@ -11,7 +11,7 @@ export const profile = {
     'Desenvolvo firmwares, aplicações web e APIs que conectam máquinas industriais, coletam dados em tempo real e os transformam em dashboards e informações para a tomada de decisão.',
   about: [
     'Sou Engenheiro de Controle e Automação formado pela UFSC e Técnico em Informática pelo IFC. Trabalho na ponte entre o chão de fábrica e a TI, integrando CLPs, IHMs e sistemas SCADA a aplicações modernas e sistemas corporativos.',
-    'No setor de P&D da Infra Automação Industrial, desenvolvo aplicações para a Indústria 4.0 de ponta a ponta: da coleta de dados via OPC UA e MQTT até APIs em Node.js e dashboards para análise de produção e eficiência.',
+    'Como Programador Pleno II no P&D da Infra Automação Industrial, desenvolvo uma plataforma IIoT/MES de ponta a ponta: do firmware em ESP32 e da coleta via MQTT, Modbus e OPC UA até APIs em Node.js, dashboards de OEE e interfaces do operador.',
     'A formação em automação me dá uma visão que vai além do código: também elaboro projetos elétricos em EPLAN e modelagem 3D em SolidWorks, o que me ajuda a entender o processo inteiro antes de escrever a primeira linha.',
   ],
   social: {
@@ -35,11 +35,18 @@ export const experience: { company: string; location: string; roles: Role[] }[] 
     location: 'Blumenau, SC',
     roles: [
       {
+        title: 'Programador Pleno II',
+        type: 'P&D',
+        period: 'mai. 2026 — atual',
+        description:
+          'Desenvolvimento de ponta a ponta de uma plataforma IIoT/MES de monitoramento industrial: firmware ESP32/ESP32-S3 com Modbus e atualização OTA, APIs de OEE, produção e paradas em Node.js e MySQL, alertas por WhatsApp, integrações de chão de fábrica e assistente de IA. Padronização da engenharia com revisão por PR, testes automatizados, CI/CD no GitHub Actions e observabilidade.',
+      },
+      {
         title: 'Programador Pleno',
         type: 'P&D',
-        period: 'jul. 2024 — atual',
+        period: 'jul. 2024 — abr. 2026',
         description:
-          'Desenvolvimento de aplicações web para a Indústria 4.0, da integração com CLPs, IHMs e SCADA até o front-end. APIs e back-ends em Node.js, coleta de dados via OPC UA e MQTT, dashboards para análise de dados. Docker, Linux e bancos SQL.',
+          'Plataforma IIoT/MES do firmware na máquina aos dashboards: coleta de produção e paradas em ESP32 via MQTT, ETL que calcula status, produção e OEE, backend da IHM do operador em tempo real, aplicação web com ordens de produção e sequenciamento, e infraestrutura Docker em servidores Linux. Também desenvolvi um sistema de pré-projeto NR-12 em React/TypeScript.',
       },
       {
         title: 'Programador Júnior',
@@ -82,12 +89,12 @@ export const skillGroups = [
   {
     title: 'Desenvolvimento',
     description: 'Aplicações web, APIs e dados',
-    items: ['Node.js', 'JavaScript', 'React', 'SQL', 'Docker', 'Linux', 'C#', 'Python', 'HTML & CSS'],
+    items: ['Node.js', 'JavaScript', 'React', 'SQL', 'Docker', 'Linux', 'TypeScript', 'GitHub Actions', 'C#', 'Python'],
   },
   {
     title: 'IoT Industrial',
     description: 'Conectividade do chão de fábrica',
-    items: ['OPC UA', 'MQTT', 'Modbus', 'SCADA', 'CLP', 'IHM', 'TIA Portal', 'ESP8266 / Arduino'],
+    items: ['OPC UA', 'MQTT', 'Modbus', 'SCADA', 'CLP', 'IHM', 'TIA Portal', 'ESP32 / ESP8266'],
   },
   {
     title: 'Engenharia',

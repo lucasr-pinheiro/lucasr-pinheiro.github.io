@@ -2,7 +2,7 @@
 title: Software de Controle de Acesso Predial
 category: Software desktop
 summary: Sistema de cadastro em que o morador precisa de autenticação facial e biométrica para liberar o acesso ao prédio.
-order: 4
+order: 5
 tags: [C#, MySQL, Visão computacional, Biometria]
 cover: ../../assets/projects/entradaPredial.png
 coverAlt: Tela do software em C# com detecção de rosto pela câmera, cadastro de morador e botões de identificação por digital e por face.

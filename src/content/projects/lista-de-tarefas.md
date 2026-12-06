@@ -2,7 +2,7 @@
 title: Lista de Tarefas
 category: Front-end
 summary: Aplicação de tarefas em React com busca, filtro por status, ordenação alfabética e categorias.
-order: 5
+order: 6
 tags: [React, Vite, JavaScript, CSS]
 cover: ../../assets/projects/listaDeTarefas.png
 coverAlt: Aplicação Lista de Tarefas com campo de pesquisa, filtros, três tarefas de exemplo e formulário para criar tarefa.

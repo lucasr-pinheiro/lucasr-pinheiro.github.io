@@ -2,7 +2,7 @@
 title: Sistema Supervisório para Máquinas
 category: IoT Industrial
 summary: Plataforma web que coleta dados do chão de fábrica e os transforma em dashboards de eficiência, produção e paradas de equipamentos industriais.
-order: 1
+order: 2
 tags: [Node.js, React, OPC UA, MQTT, HTTP, SQL]
 cover: ../../assets/projects/smartMachine.png
 coverAlt: Dashboard com linha do tempo de máquina mostrando períodos produzindo e parados, e gráfico mensal de horas por estado.

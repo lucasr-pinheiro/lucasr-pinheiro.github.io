@@ -2,7 +2,7 @@
 title: Juice Machine
 category: Projeto mecatrônico
 summary: Máquina que automatiza e controla com precisão o preparo de sucos à base de polpas congeladas. Projeto de iniciação científica na UFSC.
-order: 2
+order: 3
 tags: [SolidWorks, ATmega2560, Proteus, Automação]
 cover: ../../assets/projects/juiceMachine.png
 coverAlt: Modelo 3D da Juice Machine, com compartimentos de polpas, liquidificador e painel de pagamento.

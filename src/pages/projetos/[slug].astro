@@ -186,6 +186,37 @@ const { Content } = await render(project);
     background: var(--accent-fill);
   }
 
+  .prose :global(ol) {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding-left: 1.4rem;
+  }
+
+  .prose :global(ol li)::marker {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  .prose :global(ol li) {
+    padding-left: 0.3rem;
+  }
+
+  .prose :global(ol li)::before {
+    content: none;
+  }
+
+  .prose :global(blockquote) {
+    margin: 2.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--accent-fill);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--bg-sunken);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
   .gallery {
     display: grid;
     gap: 1.25rem;
