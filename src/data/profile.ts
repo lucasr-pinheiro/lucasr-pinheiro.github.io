@@ -51,21 +51,21 @@ export const experience: { company: string; location: string; roles: Role[] }[] 
       {
         title: 'Programador Júnior',
         type: 'P&D',
-        period: 'out. 2023 — nov. 2024',
+        period: 'out. 2023 — jun. 2024',
         description:
-          'Aplicações web voltadas à Indústria 4.0, integrando hardware do chão de fábrica a tecnologias web (JavaScript, HTML e CSS) para gerar dashboards de análise de dados.',
+          'Desenvolvimento de aplicações web para a Indústria 4.0, conectando o hardware do chão de fábrica a tecnologias web: integração de CLPs e IHMs e dashboards para análise de dados (JavaScript, HTML e CSS).',
       },
       {
         title: 'Auxiliar de Projetos',
         type: 'Projetos elétricos',
-        period: 'dez. 2022 — fev. 2024',
+        period: 'dez. 2022 — set. 2023',
         description:
           'Elaboração de projetos elétricos e diagramas de comandos elétricos em EPLAN para painéis de automação industrial.',
       },
       {
         title: 'Estagiário',
         type: 'Projetos elétricos',
-        period: 'ago. 2022 — dez. 2022',
+        period: 'ago. 2022 — nov. 2022',
         description: 'Apoio na elaboração e documentação de projetos elétricos de automação industrial.',
       },
     ],
