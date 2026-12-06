@@ -5,11 +5,8 @@ summary: Plataforma web que coleta dados do chão de fábrica e os transforma em
 order: 2
 tags: [Node.js, React, OPC UA, MQTT, HTTP, SQL]
 cover: ../../assets/projects/supervisorioMock.png
-coverNote: Recriação ilustrativa da interface, com dados fictícios. A captura original está na galeria.
+coverNote: Interface com dados de exemplo.
 coverAlt: Dashboard do supervisório com lista de máquinas, indicadores de OEE, disponibilidade, performance e qualidade, linha do tempo de 24 horas, horas por estado no mês e principais paradas.
-gallery:
-  - src: ../../assets/projects/smartMachine.png
-    alt: "Versão original: Dashboard com linha do tempo de máquina mostrando períodos produzindo e parados, e gráfico mensal de horas por estado."
 legacy: projeto2
 ---
 
