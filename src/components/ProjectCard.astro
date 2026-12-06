@@ -1,0 +1,175 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+const { title, category, summary, tags, cover } = project.data;
+const href = `/projetos/${project.id}/`;
+---
+
+<article class:list={['project card', { featured }]} data-reveal>
+  <a href={href} class="media" tabindex="-1" aria-hidden="true">
+    <Image
+      src={cover}
+      alt=""
+      widths={[400, 720, 1100]}
+      sizes={featured ? '(max-width: 860px) 100vw, 640px' : '(max-width: 860px) 100vw, 360px'}
+      loading="lazy"
+    />
+  </a>
+  <div class="body">
+    <p class="category">{category}</p>
+    <h3>
+      <a href={href} class="stretched">{title}</a>
+    </h3>
+    <p class="summary">{summary}</p>
+    <ul class="tags" aria-label="Tecnologias">
+      {tags.slice(0, featured ? 6 : 4).map((t) => <li class="tag">{t}</li>)}
+    </ul>
+    <span class="more" aria-hidden="true">
+      Ver projeto <Icon name="arrow-right" size={16} />
+    </span>
+  </div>
+</article>
+
+<style>
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+
+  .project:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--line-strong);
+  }
+
+  .media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
+      var(--bg-sunken);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1rem;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .project:hover .media :global(img) {
+    transform: scale(1.03);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.4rem 1.4rem 1.5rem;
+    flex: 1;
+  }
+
+  .category {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .stretched:focus-visible {
+    outline: none;
+  }
+
+  .stretched:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .summary {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .tags {
+    margin-top: 0.2rem;
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.6rem;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .more :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+
+  .project:hover .more :global(svg) {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 861px) {
+    .featured {
+      flex-direction: row;
+      grid-column: 1 / -1;
+    }
+
+    .featured .media {
+      flex: 1.25;
+      aspect-ratio: auto;
+      min-height: 340px;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .featured .body {
+      flex: 1;
+      justify-content: center;
+      padding: 2.25rem;
+    }
+
+    .featured h3 {
+      font-size: 1.6rem;
+    }
+  }
+</style>

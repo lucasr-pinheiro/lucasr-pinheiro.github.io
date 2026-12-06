@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Página não encontrada">
+  <section class="container nf">
+    <p class="eyebrow">Erro 404</p>
+    <h1>Essa página saiu da linha de produção.</h1>
+    <p>O endereço pode ter mudado. Volte para o início para ver os projetos.</p>
+    <a href="/" class="btn btn-primary"><Icon name="arrow-left" /> Voltar ao início</a>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding-block: clamp(5rem, 14vw, 9rem);
+    max-width: 720px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+
+  p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+</style>

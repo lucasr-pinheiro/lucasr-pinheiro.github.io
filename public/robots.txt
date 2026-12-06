@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lucasr-pinheiro.github.io/sitemap-index.xml

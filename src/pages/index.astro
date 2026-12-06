@@ -1,0 +1,735 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile, stats, experience, skillGroups, education } from '../data/profile';
+import portrait from '../assets/brand/lucas-pinheiro.png';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const groupIcons = ['code', 'cpu', 'bolt'] as const;
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="status"><span class="dot" aria-hidden="true"></span> {profile.focus}</p>
+        <h1>
+          Do chão de fábrica <span class="hl">ao dashboard.</span>
+        </h1>
+        <p class="hero-lead">
+          Sou <strong>{profile.name}</strong>, {profile.role.toLowerCase()}. {profile.intro}
+        </p>
+        <div class="hero-cta">
+          <a href="#projetos" class="btn btn-primary">Ver projetos <Icon name="arrow-right" /></a>
+          <a href="#contato" class="btn btn-ghost">Fale comigo</a>
+        </div>
+        <ul class="hero-social" aria-label="Redes sociais">
+          <li><a class="icon-link" href={profile.social.linkedin} aria-label="LinkedIn" target="_blank" rel="me noopener"><Icon name="linkedin" /></a></li>
+          <li><a class="icon-link" href={profile.social.github} aria-label="GitHub" target="_blank" rel="me noopener"><Icon name="github" /></a></li>
+          <li><a class="icon-link" href={`mailto:${profile.email}`} aria-label="E-mail"><Icon name="mail" /></a></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="portrait card">
+          <Image src={portrait} alt={`Foto de ${profile.name}`} widths={[288]} loading="eager" fetchpriority="high" />
+          <figcaption>
+            <span class="name">{profile.shortName}</span>
+            <span class="loc"><Icon name="pin" size={14} /> {profile.location}</span>
+          </figcaption>
+        </figure>
+        <div class="signal card" aria-hidden="true">
+          <span class="mono">OPC UA → MQTT → API → Dashboard</span>
+          <div class="bars">
+            {Array.from({ length: 14 }).map((_, i) => <span style={`--i:${i}`}></span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <dl class="stats">
+        {stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="section">
+    <div class="container about-grid">
+      <div data-reveal>
+        <p class="eyebrow">Sobre</p>
+        <h2 class="section-title">Engenharia e software, no mesmo projeto.</h2>
+      </div>
+      <div class="about-text" data-reveal>
+        {profile.about.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiência -->
+  <section id="experiencia" class="section">
+    <div class="container">
+      <div data-reveal>
+        <p class="eyebrow">Experiência</p>
+        <h2 class="section-title">Onde tenho trabalhado</h2>
+      </div>
+
+      <div class="companies">
+        {experience.map((company) => (
+          <article class="company" data-reveal>
+            <header>
+              <h3>{company.company}</h3>
+              <p>{company.location}</p>
+            </header>
+            <ol class="timeline">
+              {company.roles.map((role) => (
+                <li>
+                  <div class="role-head">
+                    <h4>{role.title}</h4>
+                    <span class="tag">{role.type}</span>
+                    <time>{role.period}</time>
+                  </div>
+                  <p>{role.description}</p>
+                </li>
+              ))}
+            </ol>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Habilidades -->
+  <section id="habilidades" class="section">
+    <div class="container">
+      <div data-reveal>
+        <p class="eyebrow">Habilidades</p>
+        <h2 class="section-title">Ferramentas do dia a dia</h2>
+        <p class="section-lead">Da programação de CLPs ao deploy de APIs em Docker: as tecnologias que uso para levar dados da máquina até quem decide.</p>
+      </div>
+      <div class="skills-grid">
+        {skillGroups.map((group, i) => (
+          <article class="skill card" data-reveal>
+            <span class="skill-icon"><Icon name={groupIcons[i]} size={22} /></span>
+            <h3>{group.title}</h3>
+            <p>{group.description}</p>
+            <ul class="tags">
+              {group.items.map((item) => <li class="tag">{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section id="projetos" class="section">
+    <div class="container">
+      <div data-reveal>
+        <p class="eyebrow">Projetos</p>
+        <h2 class="section-title">Projetos em destaque</h2>
+        <p class="section-lead">Uma seleção de trabalhos em IoT industrial, mecatrônica, sistemas embarcados e software.</p>
+      </div>
+      <div class="projects-grid">
+        {projects.map((project, i) => <ProjectCard project={project} featured={i === 0} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Formação -->
+  <section id="formacao" class="section">
+    <div class="container">
+      <div data-reveal>
+        <p class="eyebrow">Formação</p>
+        <h2 class="section-title">Formação acadêmica</h2>
+      </div>
+      <ul class="edu-list">
+        {education.map((e) => (
+          <li data-reveal>
+            <div>
+              <h3>{e.course}</h3>
+              <p>{e.school}</p>
+            </div>
+            <div class="edu-meta">
+              <time>{e.period}</time>
+              <span class="tag">{e.note}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="section contact">
+    <div class="container">
+      <div class="contact-card" data-reveal>
+        <p class="eyebrow">Contato</p>
+        <h2>Vamos conversar?</h2>
+        <p>Aberto a conversas sobre projetos e oportunidades em automação industrial, IIoT e integração de sistemas.</p>
+        <div class="contact-actions">
+          <a href={`mailto:${profile.email}`} class="btn btn-primary"><Icon name="mail" /> {profile.email}</a>
+          <button type="button" class="btn btn-ghost" data-copy={profile.email}>
+            <Icon name="copy" class="i-copy" /><Icon name="check" class="i-check" />
+            <span data-copy-label>Copiar e-mail</span>
+          </button>
+          <a href={profile.social.linkedin} class="btn btn-ghost" target="_blank" rel="noopener"><Icon name="linkedin" /> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        const label = btn.querySelector('[data-copy-label]');
+        btn.classList.add('copied');
+        if (label) label.textContent = 'Copiado!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          if (label) label.textContent = 'Copiar e-mail';
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${btn.dataset.copy}`;
+      }
+    });
+  });
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 75%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22a55a;
+    box-shadow: 0 0 0 0 rgba(34, 165, 90, 0.5);
+    animation: pulse 2.4s infinite;
+  }
+
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 8px rgba(34, 165, 90, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(34, 165, 90, 0);
+    }
+  }
+
+  h1 {
+    margin-top: 1.4rem;
+    font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .hl {
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    margin-top: 1.5rem;
+    max-width: 56ch;
+    font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+    color: var(--muted);
+  }
+
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-social {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .hero-visual {
+    position: relative;
+    max-width: 380px;
+    justify-self: center;
+    width: 100%;
+  }
+
+  .portrait {
+    margin: 0;
+    padding: 0.75rem;
+    box-shadow: var(--shadow);
+    transform: rotate(1.5deg);
+  }
+
+  .portrait :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: calc(var(--radius-lg) - 8px);
+  }
+
+  .portrait figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 0.35rem 0.2rem;
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .signal {
+    position: absolute;
+    left: -2.5rem;
+    bottom: 3.5rem;
+    padding: 0.75rem 0.9rem;
+    box-shadow: var(--shadow);
+    transform: rotate(-2deg);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 28px;
+    margin-top: 0.5rem;
+  }
+
+  .bars span {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--accent-fill);
+    animation: bar 2.6s var(--ease) infinite alternate;
+    animation-delay: calc(var(--i) * -0.19s);
+  }
+
+  @keyframes bar {
+    from {
+      height: 20%;
+      opacity: 0.45;
+    }
+    to {
+      height: 100%;
+      opacity: 1;
+    }
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+  }
+
+  .stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.2rem;
+    padding: 1.4rem 1.6rem;
+  }
+
+  .stats > div + div {
+    border-left: 1px solid var(--line);
+  }
+
+  .stats dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Sobre */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .about-text {
+    display: grid;
+    gap: 1.1rem;
+    font-size: 1.06rem;
+  }
+
+  /* Experiência */
+  .companies {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .company {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2rem;
+  }
+
+  .company header h3 {
+    font-size: 1.2rem;
+  }
+
+  .company header p {
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .timeline li {
+    position: relative;
+    padding: 0 0 2rem 1.75rem;
+  }
+
+  .timeline li:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0.45rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    background: var(--line-strong);
+  }
+
+  .timeline li:first-child::before {
+    background: var(--accent-fill);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .role-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .role-head h4 {
+    font-size: 1.08rem;
+  }
+
+  .role-head time {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .timeline p {
+    margin-top: 0.5rem;
+    max-width: 70ch;
+    color: var(--muted);
+  }
+
+  /* Habilidades */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .skill {
+    padding: 1.75rem;
+  }
+
+  .skill-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .skill h3 {
+    margin-top: 1.1rem;
+    font-size: 1.2rem;
+  }
+
+  .skill > p {
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .skill .tags {
+    margin-top: 1.2rem;
+  }
+
+  /* Projetos */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  /* Formação */
+  .edu-list {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .edu-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu-list h3 {
+    font-size: 1.12rem;
+  }
+
+  .edu-list p {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .edu-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .edu-meta time {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* Contato */
+  .contact-card {
+    position: relative;
+    padding: clamp(2.25rem, 6vw, 4rem);
+    border-radius: var(--radius-lg);
+    background: var(--ink);
+    color: color-mix(in srgb, var(--bg) 78%, transparent);
+    overflow: hidden;
+  }
+
+  .contact-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 32px 32px;
+    mask-image: linear-gradient(120deg, transparent 40%, #000);
+    pointer-events: none;
+  }
+
+  :global([data-theme='dark']) .contact-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .contact-card .eyebrow {
+    color: var(--accent-fill);
+  }
+
+  .contact-card h2 {
+    margin-top: 0.75rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--bg);
+  }
+
+  :global([data-theme='dark']) .contact-card h2 {
+    color: var(--ink);
+  }
+
+  .contact-card > p {
+    margin-top: 1rem;
+    max-width: 52ch;
+    font-size: 1.08rem;
+  }
+
+  .contact-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .contact .btn-ghost {
+    color: var(--bg);
+    border-color: color-mix(in srgb, var(--bg) 30%, transparent);
+  }
+
+  .contact .btn-ghost:hover {
+    border-color: var(--bg);
+  }
+
+  :global([data-theme='dark']) .contact .btn-ghost {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .contact-actions :global(.i-check),
+  .copied :global(.i-copy) {
+    display: none;
+  }
+
+  .copied :global(.i-check) {
+    display: block;
+  }
+
+  /* Responsivo */
+  @media (max-width: 960px) {
+    .company {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .skills-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      max-width: 320px;
+      margin-top: 1rem;
+    }
+
+    .signal {
+      left: -1rem;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats {
+      grid-template-columns: 1fr;
+    }
+
+    .stats > div + div {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .edu-list li {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .role-head time {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>

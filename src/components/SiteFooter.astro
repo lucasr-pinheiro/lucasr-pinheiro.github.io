@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container row">
+    <p>© {year} {profile.name}</p>
+    <ul class="social" aria-label="Redes sociais">
+      <li><a href={profile.social.linkedin} aria-label="LinkedIn" rel="me noopener" target="_blank"><Icon name="linkedin" /></a></li>
+      <li><a href={profile.social.github} aria-label="GitHub" rel="me noopener" target="_blank"><Icon name="github" /></a></li>
+      <li><a href={profile.social.instagram} aria-label="Instagram" rel="me noopener" target="_blank"><Icon name="instagram" /></a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 1.75rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .social {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    color: var(--muted);
+    transition: color 0.2s var(--ease);
+  }
+
+  .social a:hover {
+    color: var(--accent);
+  }
+
+  .social :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+</style>

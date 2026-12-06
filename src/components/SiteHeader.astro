@@ -1,0 +1,273 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { profile } from '../data/profile';
+
+const links = [
+  { href: '/#sobre', label: 'Sobre' },
+  { href: '/#experiencia', label: 'Experiência' },
+  { href: '/#habilidades', label: 'Habilidades' },
+  { href: '/#projetos', label: 'Projetos' },
+  { href: '/#formacao', label: 'Formação' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="container bar">
+    <a href="/" class="brand" aria-label={`${profile.shortName}, página inicial`}>
+      <Logo />
+      <span>{profile.shortName}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Principal">
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a href={l.href} data-nav-link>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+      <a href="/#contato" class="btn btn-primary nav-cta" data-nav-link>Contato</a>
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro">
+        <Icon name="sun" class="i-sun" />
+        <Icon name="moon" class="i-moon" />
+      </button>
+      <button
+        class="icon-btn menu-btn"
+        type="button"
+        data-menu-toggle
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label="Abrir menu"
+      >
+        <Icon name="menu" class="i-menu" />
+        <Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .site-header.is-scrolled {
+    border-bottom-color: var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 100%;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .nav ul a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.93rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+
+  .nav ul a:hover,
+  .nav ul a[aria-current='true'] {
+    color: var(--ink);
+    background: var(--bg-sunken);
+  }
+
+  .nav-cta {
+    min-height: 38px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .icon-btn:hover {
+    border-color: var(--line-strong);
+  }
+
+  .icon-btn :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .icon-btn :global(.i-moon),
+  :global([data-theme='dark']) .icon-btn :global(.i-sun) {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .icon-btn :global(.i-moon) {
+    display: block;
+  }
+
+  .menu-btn,
+  .menu-btn :global(.i-close) {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .menu-btn {
+      display: inline-grid;
+    }
+
+    .menu-btn[aria-expanded='true'] :global(.i-close) {
+      display: block;
+    }
+
+    .menu-btn[aria-expanded='true'] :global(.i-menu) {
+      display: none;
+    }
+
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding: 1rem 1.25rem 1.5rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition:
+        opacity 0.2s var(--ease),
+        transform 0.2s var(--ease),
+        visibility 0.2s;
+    }
+
+    .nav.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .nav ul {
+      flex-direction: column;
+    }
+
+    .nav ul a {
+      padding: 0.8rem 0.75rem;
+      font-size: 1.05rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-cta {
+      min-height: 46px;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const nav = document.getElementById('site-nav');
+  const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  // Borda do header ao rolar
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Menu mobile
+  const setMenu = (open: boolean) => {
+    nav?.classList.toggle('is-open', open);
+    menuBtn?.setAttribute('aria-expanded', String(open));
+    menuBtn?.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  };
+  menuBtn?.addEventListener('click', () => setMenu(!nav?.classList.contains('is-open')));
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+
+  // Tema
+  themeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+
+  // Link ativo conforme a seção visível
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  const sections = links
+    .map((l) => document.getElementById(l.hash.slice(1)))
+    .filter((s): s is HTMLElement => Boolean(s));
+  if (sections.length) {
+    const visible = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        });
+        // A última seção visível na faixa central é a atual; nenhuma = topo da página
+        const current = sections.filter((s) => visible.has(s.id)).pop()?.id;
+        links.forEach((l) => {
+          if (l.hash === `#${current}`) l.setAttribute('aria-current', 'true');
+          else l.removeAttribute('aria-current');
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>
