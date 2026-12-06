@@ -11,7 +11,7 @@ export const profile = {
     'Desenvolvo firmwares, aplicações web e APIs que conectam máquinas industriais, coletam dados em tempo real e os transformam em dashboards e informações para a tomada de decisão.',
   about: [
     'Sou Engenheiro de Controle e Automação formado pela UFSC e Técnico em Informática pelo IFC. Trabalho na ponte entre o chão de fábrica e a TI, integrando CLPs, IHMs e sistemas SCADA a aplicações modernas e sistemas corporativos.',
-    'Como Programador Pleno II no P&D da Infra Automação Industrial, desenvolvo uma plataforma IIoT/MES de ponta a ponta: do firmware em ESP32 e da coleta via MQTT, Modbus e OPC UA até APIs em Node.js, dashboards de OEE e interfaces do operador.',
+    'Como Programador Pleno II no P&D da Infra Automação Industrial, desenvolvo uma plataforma IIoT/MES de ponta a ponta: do firmware embarcado e da coleta de dados industriais até APIs em Node.js, dashboards e interfaces do operador.',
     'A formação em automação me dá uma visão que vai além do código: também elaboro projetos elétricos em EPLAN e modelagem 3D em SolidWorks, o que me ajuda a entender o processo inteiro antes de escrever a primeira linha.',
   ],
   social: {
@@ -39,14 +39,14 @@ export const experience: { company: string; location: string; roles: Role[] }[] 
         type: 'P&D',
         period: 'mai. 2026 — atual',
         description:
-          'Desenvolvimento de ponta a ponta de uma plataforma IIoT/MES de monitoramento industrial: firmware ESP32/ESP32-S3 com Modbus e atualização OTA, APIs de OEE, produção e paradas em Node.js e MySQL, alertas por WhatsApp, integrações de chão de fábrica e assistente de IA. Padronização da engenharia com revisão por PR, testes automatizados, CI/CD no GitHub Actions e observabilidade.',
+          'Desenvolvimento de ponta a ponta de uma plataforma IIoT/MES de monitoramento industrial: firmware embarcado em ESP32, APIs e serviços em Node.js para indicadores de produção e eficiência, alertas automáticos, integrações com o chão de fábrica e recursos de IA. Boas práticas de engenharia com revisão de código, testes automatizados, CI/CD e observabilidade.',
       },
       {
         title: 'Programador Pleno',
         type: 'P&D',
         period: 'jul. 2024 — abr. 2026',
         description:
-          'Plataforma IIoT/MES do firmware na máquina aos dashboards: coleta de produção e paradas em ESP32 via MQTT, ETL que calcula status, produção e OEE, backend da IHM do operador em tempo real, aplicação web com ordens de produção e sequenciamento, e infraestrutura Docker em servidores Linux. Também desenvolvi um sistema de pré-projeto NR-12 em React/TypeScript.',
+          'Plataforma IIoT/MES do firmware na máquina aos dashboards: coleta de dados em ESP32 via MQTT, processamento em tempo real e cálculo de indicadores como OEE, aplicações web e interfaces do operador (Node.js, React) e infraestrutura com Docker e Linux. Também desenvolvi um sistema de apoio a projetos de segurança de máquinas (NR-12) em React/TypeScript.',
       },
       {
         title: 'Programador Júnior',
