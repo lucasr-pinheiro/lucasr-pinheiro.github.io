@@ -13,6 +13,7 @@ const projects = defineCollection({
       tags: z.array(z.string()),
       cover: image(),
       coverAlt: z.string(),
+      coverNote: z.string().optional(),
       gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
       legacy: z.string().optional(),

@@ -4,9 +4,12 @@ category: IoT / Embarcados
 summary: Software que envia comandos para um microcontrolador pelo navegador ou via MQTT, com placa de circuito própria para acionar os motores de cada etapa.
 order: 4
 tags: [Python, ESP8266, MQTT, PCB, Proteus]
-cover: ../../assets/projects/webPageESP.png
-coverAlt: Página web de controle do processo com número da OP, estado da máquina e etapas da produção.
+cover: ../../assets/projects/processoMock.png
+coverNote: Recriação ilustrativa da interface, com dados fictícios. A captura original está na galeria.
+coverAlt: Página de controle servida pelo ESP8266 com ordem de produção, quantidade, estado da máquina, seis etapas acionadas por relés, comandos e mensagens MQTT.
 gallery:
+  - src: ../../assets/projects/webPageESP.png
+    alt: "Versão original: Página web de controle do processo com número da OP, estado da máquina e etapas da produção."
   - src: ../../assets/projects/pcb.png
     alt: Modelo 3D da placa de circuito com ESP8266, microcontrolador e seis relés com bornes.
 legacy: projeto4

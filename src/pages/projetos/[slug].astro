@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { project, next } = Astro.props;
-const { title, category, summary, tags, cover, coverAlt, gallery, links } = project.data;
+const { title, category, summary, tags, cover, coverAlt, coverNote, gallery, links } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -46,6 +46,7 @@ const { Content } = await render(project);
 
     <figure class="cover card">
       <Image src={cover} alt={coverAlt} widths={[480, 800, 1200]} sizes="(max-width: 1120px) 100vw, 1080px" loading="eager" />
+      {coverNote && <figcaption>{coverNote}</figcaption>}
     </figure>
 
     <div class="content">
@@ -134,6 +135,13 @@ const { Content } = await render(project);
     max-height: 560px;
     width: auto;
     border-radius: var(--radius);
+  }
+
+  .cover figcaption {
+    margin-top: 0.9rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
   }
 
   .content {
