@@ -15,7 +15,7 @@ export const profile = {
     'A formação em automação me dá uma visão que vai além do código: também elaboro projetos elétricos em EPLAN e modelagem 3D em SolidWorks, o que me ajuda a entender o processo inteiro antes de escrever a primeira linha.',
   ],
   social: {
-    linkedin: 'https://www.linkedin.com/in/lucas-pinheiro-86158a221/',
+    linkedin: 'https://www.linkedin.com/in/lucas-roberto-pinheiro-86158a221/',
     github: 'https://github.com/lucasr-pinheiro',
     instagram: 'https://www.instagram.com/lucasr_pinheiro/',
   },
