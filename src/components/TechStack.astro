@@ -1,0 +1,116 @@
+---
+import {
+  siNodedotjs,
+  siJavascript,
+  siTypescript,
+  siReact,
+  siVite,
+  siMysql,
+  siDocker,
+  siLinux,
+  siGit,
+  siGithubactions,
+  siVitest,
+  siGrafana,
+  siMqtt,
+  siEspressif,
+} from 'simple-icons';
+
+// Tecnologias usadas no dia a dia na Infra Automação (logos: Simple Icons, CC0).
+const stack = [
+  { icon: siNodedotjs, label: 'Node.js' },
+  { icon: siJavascript, label: 'JavaScript' },
+  { icon: siTypescript, label: 'TypeScript' },
+  { icon: siReact, label: 'React' },
+  { icon: siVite, label: 'Vite' },
+  { icon: siMysql, label: 'MySQL' },
+  { icon: siDocker, label: 'Docker' },
+  { icon: siLinux, label: 'Linux' },
+  { icon: siGit, label: 'Git' },
+  { icon: siGithubactions, label: 'GitHub Actions' },
+  { icon: siVitest, label: 'Vitest' },
+  { icon: siGrafana, label: 'Grafana' },
+  { icon: siMqtt, label: 'MQTT' },
+  { icon: siEspressif, label: 'ESP32' },
+];
+---
+
+<div class="stack card" data-reveal>
+  <p class="stack-title">Stack que uso na Infra Automação</p>
+  <ul class="stack-list">
+    {stack.map(({ icon, label }) => (
+      <li style={`--brand: #${icon.hex}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>
+        <span>{label}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .stack {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+
+  .stack-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stack-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 1.25rem 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-soft);
+    text-align: center;
+    transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  li:hover {
+    color: var(--brand);
+    transform: translateY(-2px);
+  }
+
+  :global([data-theme='dark']) li:hover {
+    color: color-mix(in srgb, var(--brand) 65%, white);
+  }
+
+  svg {
+    width: 34px;
+    height: 34px;
+    fill: currentColor;
+  }
+
+  span {
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .stack {
+      padding: 1.25rem;
+    }
+
+    .stack-list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+</style>

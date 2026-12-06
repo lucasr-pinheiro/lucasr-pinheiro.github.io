@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { profile, stats, experience, skillGroups, education } from '../data/profile';
 import portrait from '../assets/brand/lucas-pinheiro.png';
+import TechStack from '../components/TechStack.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const groupIcons = ['code', 'cpu', 'bolt'] as const;
@@ -129,6 +130,7 @@ const groupIcons = ['code', 'cpu', 'bolt'] as const;
           </article>
         ))}
       </div>
+      <TechStack />
     </div>
   </section>
 
