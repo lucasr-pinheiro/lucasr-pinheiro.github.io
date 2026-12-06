@@ -8,7 +8,11 @@ import Icon from '../components/Icon.astro';
     <p class="eyebrow">Erro 404</p>
     <h1>Essa página saiu da linha de produção.</h1>
     <p>O endereço pode ter mudado. Volte para o início para ver os projetos.</p>
-    <a href="/" class="btn btn-primary"><Icon name="arrow-left" /> Voltar ao início</a>
+    <p lang="en">Page not found. The address may have changed.</p>
+    <div class="actions">
+      <a href="/" class="btn btn-primary"><Icon name="arrow-left" /> Voltar ao início</a>
+      <a href="/en/" class="btn btn-ghost" lang="en">English version</a>
+    </div>
   </section>
 </Base>
 
@@ -19,6 +23,12 @@ import Icon from '../components/Icon.astro';
     gap: 1.25rem;
     padding-block: clamp(5rem, 14vw, 9rem);
     max-width: 720px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
   }
 
   h1 {

@@ -7,31 +7,42 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getImage } from 'astro:assets';
-import { profile } from '../data/profile';
 import portrait from '../assets/brand/lucas-pinheiro.png';
+import { content, ui, htmlLang, ogLocale, type Lang } from '../i18n';
 
 interface Props {
+  lang?: Lang;
+  /** Endereço da mesma página no outro idioma. */
+  alternate?: string;
   title?: string;
+  defaultTitle?: string;
   description?: string;
   image?: ImageMetadata;
   type?: 'website' | 'article';
 }
 
-const {
-  title,
-  description = `${profile.role}. ${profile.intro}`,
-  image = portrait,
-  type = 'website',
-} = Astro.props;
-
-const fullTitle = title ? `${title} · ${profile.shortName}` : `${profile.shortName} · ${profile.role}`;
+const { lang = 'pt', alternate, title, image = portrait, type = 'website' } = Astro.props;
+const { profile } = content[lang];
+const t = ui[lang];
+const description = Astro.props.description ?? `${profile.role}. ${profile.intro}`;
+const fullTitle = title
+  ? `${title} · ${profile.shortName}`
+  : (Astro.props.defaultTitle ?? `${profile.shortName} · ${profile.role}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const other: Lang = lang === 'en' ? 'pt' : 'en';
+const alternates = alternate
+  ? [
+      { lang: htmlLang[lang], href: canonical },
+      { lang: htmlLang[other], href: new URL(alternate, Astro.site) },
+    ]
+  : [];
+const xDefault = alternate ? (lang === 'pt' ? canonical : new URL(alternate, Astro.site)) : null;
 const og = await getImage({ src: image, format: 'jpg', quality: 82 });
 const ogUrl = new URL(og.src, Astro.site);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,13 +50,16 @@ const ogUrl = new URL(og.src, Astro.site);
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c1217" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content={type} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[other]} />
     <meta property="og:site_name" content={profile.shortName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -62,6 +76,7 @@ const ogUrl = new URL(og.src, Astro.site);
         jobTitle: profile.role,
         url: Astro.site?.toString(),
         address: { '@type': 'PostalAddress', addressLocality: 'Blumenau', addressRegion: 'SC', addressCountry: 'BR' },
+        knowsLanguage: ['pt-BR', 'en'],
         sameAs: Object.values(profile.social),
       })}
     />
@@ -77,12 +92,12 @@ const ogUrl = new URL(og.src, Astro.site);
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <SiteHeader />
+    <a class="skip-link" href="#conteudo">{t.skip}</a>
+    <SiteHeader lang={lang} alternate={alternate} />
     <main id="conteudo">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter lang={lang} />
 
     <script>
       // Revela elementos ao entrar na tela

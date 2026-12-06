@@ -2,15 +2,18 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
+import { projectHref, ui, type Lang } from '../i18n';
 
 interface Props {
-  project: CollectionEntry<'projects'>;
+  project: CollectionEntry<'projects'> | CollectionEntry<'projectsEn'>;
+  lang: Lang;
   featured?: boolean;
 }
 
-const { project, featured = false } = Astro.props;
+const { project, lang, featured = false } = Astro.props;
 const { title, category, summary, tags, cover } = project.data;
-const href = `/projetos/${project.id}/`;
+const href = projectHref(lang, project.id);
+const t = ui[lang];
 ---
 
 <article class:list={['project card', { featured }]} data-reveal>
@@ -29,11 +32,11 @@ const href = `/projetos/${project.id}/`;
       <a href={href} class="stretched">{title}</a>
     </h3>
     <p class="summary">{summary}</p>
-    <ul class="tags" aria-label="Tecnologias">
+    <ul class="tags" aria-label={t.technologies}>
       {tags.slice(0, featured ? 6 : 4).map((t) => <li class="tag">{t}</li>)}
     </ul>
     <span class="more" aria-hidden="true">
-      Ver projeto <Icon name="arrow-right" size={16} />
+      {t.viewProject} <Icon name="arrow-right" size={16} />
     </span>
   </div>
 </article>

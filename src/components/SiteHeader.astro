@@ -1,25 +1,29 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { profile } from '../data/profile';
+import { content, ui, home, type Lang } from '../i18n';
 
-const links = [
-  { href: '/#sobre', label: 'Sobre' },
-  { href: '/#experiencia', label: 'Experiência' },
-  { href: '/#habilidades', label: 'Habilidades' },
-  { href: '/#projetos', label: 'Projetos' },
-  { href: '/#formacao', label: 'Formação' },
-];
+interface Props {
+  lang: Lang;
+  alternate?: string;
+}
+
+const { lang, alternate } = Astro.props;
+const { profile } = content[lang];
+const t = ui[lang];
+const root = home(lang);
+const links = t.nav.map((n) => ({ href: `${root}#${n.id}`, label: n.label }));
+const switchHref = alternate ?? home(lang === 'en' ? 'pt' : 'en');
 ---
 
 <header class="site-header" data-header>
   <div class="container bar">
-    <a href="/" class="brand" aria-label={`${profile.shortName}, página inicial`}>
+    <a href={root} class="brand" aria-label={`${profile.shortName}, ${t.homeLabel}`}>
       <Logo />
       <span>{profile.shortName}</span>
     </a>
 
-    <nav class="nav" id="site-nav" aria-label="Principal">
+    <nav class="nav" id="site-nav" aria-label={t.navLabel}>
       <ul>
         {links.map((l) => (
           <li>
@@ -27,11 +31,14 @@ const links = [
           </li>
         ))}
       </ul>
-      <a href="/#contato" class="btn btn-primary nav-cta" data-nav-link>Contato</a>
+      <a href={`${root}#contato`} class="btn btn-primary nav-cta" data-nav-link>{t.contact}</a>
     </nav>
 
     <div class="actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro">
+      <a class="lang-btn" href={switchHref} hreflang={lang === 'en' ? 'pt-BR' : 'en'} lang={lang === 'en' ? 'pt-BR' : 'en'} title={t.langSwitch} aria-label={t.langSwitch}>
+        <span class:list={{ on: lang === 'pt' }}>PT</span><span class:list={{ on: lang === 'en' }}>EN</span>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label={t.themeToggle}>
         <Icon name="sun" class="i-sun" />
         <Icon name="moon" class="i-moon" />
       </button>
@@ -41,7 +48,9 @@ const links = [
         data-menu-toggle
         aria-controls="site-nav"
         aria-expanded="false"
-        aria-label="Abrir menu"
+        aria-label={t.menuOpen}
+        data-open-label={t.menuOpen}
+        data-close-label={t.menuClose}
       >
         <Icon name="menu" class="i-menu" />
         <Icon name="close" class="i-close" />
@@ -145,6 +154,63 @@ const links = [
     border-color: var(--line-strong);
   }
 
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 40px;
+    padding: 0 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--muted);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .lang-btn:hover {
+    border-color: var(--line-strong);
+  }
+
+  .lang-btn span {
+    padding: 0.3rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .lang-btn span.on {
+    background: var(--bg-sunken);
+    color: var(--ink);
+  }
+
+  .brand span {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 420px) {
+    .bar {
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 0.98rem;
+    }
+
+    .lang-btn span {
+      padding: 0.3rem 0.4rem;
+    }
+
+    .icon-btn,
+    .lang-btn {
+      height: 38px;
+    }
+
+    .icon-btn {
+      width: 38px;
+    }
+  }
+
   .icon-btn :global(svg) {
     width: 18px;
     height: 18px;
@@ -233,7 +299,7 @@ const links = [
   const setMenu = (open: boolean) => {
     nav?.classList.toggle('is-open', open);
     menuBtn?.setAttribute('aria-expanded', String(open));
-    menuBtn?.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menuBtn?.setAttribute('aria-label', (open ? menuBtn.dataset.closeLabel : menuBtn.dataset.openLabel) ?? '');
   };
   menuBtn?.addEventListener('click', () => setMenu(!nav?.classList.contains('is-open')));
   nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));

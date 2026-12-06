@@ -1,13 +1,20 @@
 ---
 import Icon from './Icon.astro';
-import { profile } from '../data/profile';
+import { content, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { profile } = content[Astro.props.lang];
+const t = ui[Astro.props.lang];
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container row">
     <p>© {year} {profile.name}</p>
-    <ul class="social" aria-label="Redes sociais">
+    <ul class="social" aria-label={t.social}>
       <li><a href={profile.social.linkedin} aria-label="LinkedIn" rel="me noopener" target="_blank"><Icon name="linkedin" /></a></li>
       <li><a href={profile.social.github} aria-label="GitHub" rel="me noopener" target="_blank"><Icon name="github" /></a></li>
       <li><a href={profile.social.instagram} aria-label="Instagram" rel="me noopener" target="_blank"><Icon name="instagram" /></a></li>

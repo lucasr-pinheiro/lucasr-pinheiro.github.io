@@ -27,9 +27,12 @@ npm run preview   # serve o build localmente
 
 | O quê | Arquivo |
 | --- | --- |
-| Sobre, experiência, habilidades, formação, contato | `src/data/profile.ts` |
-| Projetos (um arquivo por projeto) | `src/content/projects/*.md` |
+| Sobre, experiência, habilidades, formação, contato | `src/data/profile.ts` (inglês: `src/data/profile-en.ts`) |
+| Projetos (um arquivo por projeto) | `src/content/projects/*.md` (inglês: `src/content/projects-en/*.md`, mesmo nome de arquivo) |
+| Textos fixos da interface (menus, botões, títulos) | `src/i18n.ts` |
 | Imagens dos projetos | `src/assets/projects/` |
 | Cores, fontes e estilos globais | `src/styles/global.css` |
 
-Para adicionar um projeto, crie um novo `.md` em `src/content/projects/` copiando um existente e ajuste o `order`.
+Para adicionar um projeto, crie um novo `.md` em `src/content/projects/` copiando um existente e ajuste o `order`. Crie também a versão em inglês com o mesmo nome em `src/content/projects-en/`.
+
+A versão em inglês fica em `/en/` e o seletor PT/EN do cabeçalho leva à página equivalente.

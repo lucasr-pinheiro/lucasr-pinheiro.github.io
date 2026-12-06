@@ -16,6 +16,12 @@ import {
   siEspressif,
 } from 'simple-icons';
 
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
 // Tecnologias usadas no dia a dia (logos: Simple Icons, CC0).
 const stack = [
   { icon: siNodedotjs, label: 'Node.js' },
@@ -36,7 +42,7 @@ const stack = [
 ---
 
 <div class="stack card" data-reveal>
-  <p class="stack-title">Tecnologias que uso no dia a dia</p>
+  <p class="stack-title">{title}</p>
   <ul class="stack-list">
     {stack.map(({ icon, label }) => (
       <li style={`--brand: #${icon.hex}`}>
