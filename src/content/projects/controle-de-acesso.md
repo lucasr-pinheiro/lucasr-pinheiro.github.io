@@ -6,7 +6,7 @@ order: 5
 tags: [C#, MySQL, Visão computacional, Biometria]
 cover: ../../assets/projects/acessoMock.png
 coverNote: Interface com dados de exemplo.
-coverAlt: Software de controle de acesso com câmera detectando o rosto, cadastro de morador com digital e face, lista de moradores e eventos de acesso liberado e negado.
+coverAlt: Software de controle de acesso com a câmera detectando o rosto do Lucas, cadastro de morador com digital e face, lista de moradores e eventos de acesso liberado e negado.
 legacy: projeto3
 ---
 
